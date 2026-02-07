@@ -16,6 +16,7 @@ import java.util.List;
 public final class TemperatureGraphGenerator {
     private static final DateTimeFormatter API_DATE_TIME = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
     private static final DateTimeFormatter HOUR_MIN = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter MONTH_DAY = DateTimeFormatter.ofPattern("MM/dd");
 
     private TemperatureGraphGenerator() {
     }
@@ -157,6 +158,10 @@ public final class TemperatureGraphGenerator {
                 int x = x0 + (int) Math.round(((n == 1) ? 0.0 : (double) i / (double) (n - 1)) * plotW);
                 g.drawLine(x, y0, x, y0 + 6);
                 g.drawString(timeLabel, x - 14, y0 + 25);
+
+                // print also date
+                String dateLabel = safeDateLabel(data.get(i).date());
+                g.drawString(dateLabel, x - 14, y0 + 25 + 15);
             }
 
             // Always label the last point if it wasn't labeled
@@ -166,6 +171,10 @@ public final class TemperatureGraphGenerator {
                 int x = x0 + (int) Math.round(((n == 1) ? 0.0 : (double) i / (double) (n - 1)) * plotW);
                 g.drawLine(x, y0, x, y0 + 6);
                 g.drawString(timeLabel, x - 14, y0 + 25);
+
+                // print also date
+                String dateLabel = safeDateLabel(data.get(i).date());
+                g.drawString(dateLabel, x - 14, y0 + 25 + 15);
             }
 
         } finally {
@@ -175,11 +184,20 @@ public final class TemperatureGraphGenerator {
         ImageIO.write(img, "png", outputFile.toFile());
     }
 
-
     private static String safeTimeLabel(String isoDateTime) {
         try {
             LocalDateTime dt = LocalDateTime.parse(isoDateTime, API_DATE_TIME);
             return HOUR_MIN.format(dt);
+        } catch (Exception e) {
+            // fall back if format differs
+            return isoDateTime;
+        }
+    }
+
+    private static String safeDateLabel(String isoDateTime) {
+        try {
+            LocalDateTime dt = LocalDateTime.parse(isoDateTime, API_DATE_TIME);
+            return MONTH_DAY.format(dt);
         } catch (Exception e) {
             // fall back if format differs
             return isoDateTime;
