@@ -1,6 +1,9 @@
 spring:
   main:
     web-application-type: none  # task (no web server)
+  cloud:
+    task:
+      initialize-enabled: false
 
 meteosource:
   url: "https://www.meteosource.com/api/v1/free/point?place_id=krakow&sections=all&timezone=UTC&language=en&units=metric&key=98u3inlpfxl9pmnp4zrqrzr6c89podv9stocerc2"

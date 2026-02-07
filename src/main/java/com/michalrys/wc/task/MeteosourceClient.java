@@ -6,11 +6,11 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
 @Component
-public class MetoosourceClient {
+public class MeteosourceClient {
     private final WebClient webClient;
     private final String url;
 
-    public MetoosourceClient(
+    public MeteosourceClient(
             WebClient.Builder builder,
             @Value("${meteosource.url}") String url) {
         this.webClient = builder.build();
